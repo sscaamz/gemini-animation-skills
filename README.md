@@ -1,45 +1,41 @@
-# Gemini Animation Skills
+# Gemini Animation Studio
 
-A Gemini-first adaptation of the 16 procedural animation workflows from [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills).
+A Gemini-native adaptation of the visual direction and production workflows from [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills).
 
-**Status: foundation / adaptation in progress.** This repository is not yet a drop-in replacement for the original Claude Code plugin. Gemini Skills provide instructions; they do not run the original Claude shell commands or execute its renderer. The intended architecture separates:
+**This repository is for the Gemini app only.** It does not require Claude Code, a terminal, Colab, a notebook, an MCP server, or an external renderer.
 
-1. **Gemini Skill** — creative direction, story beats, continuity, production specs and code generation.
-2. **Google Colab renderer** — installs dependencies, builds scenes, renders previews/final MP4s and exports files.
-3. **Shared animation engines/assets** — adapted from the MIT-licensed upstream project, with attribution and upstream license retained.
+## Important difference from Claude Code
 
-## Included styles
+Claude Code can run local shell commands and execute the original project's Python/JavaScript/FFmpeg rendering pipeline. Gemini Apps Skills are reusable instructions and uploaded reference files; Google's documentation says scripts requiring internet access and scripts that perform external actions are not supported inside Skills.
 
-Roblox, PS2, Sims, Anthropic horizon film, Vox paper collage, low-poly, Minecraft, Zach 3D Films, Kurzgesagt, Dan Koe, stick figure, map route, exploded breakdown, graph and minimalistic graphics. The upstream `zach-d-films` name is an alias of `zach-3d-films`, so there are 15 distinct visual workflows across 16 named skills.
+Therefore this adaptation teaches Gemini the original project's 16 visual directions and a consistent video-production workflow. It uses Gemini's own native video-generation capability when available in the user's Gemini experience. It does **not** pretend that uploading a Skill installs or executes the original rendering engine. If native video generation is unavailable, Gemini can still prepare storyboards, shot prompts, narration, captions, and source files, but those are not a rendered MP4.
 
-## Gemini installation
+## Install in Gemini
 
-The master skill is in `gemini-skill/SKILL.md`.
-
-1. Open Gemini on the web: https://gemini.google.com
-2. Open **Settings & help → Personalization → Skills** (the exact label may vary by rollout).
+1. Open https://gemini.google.com on the web.
+2. Open **Customize → Skills**.
 3. Choose **Create → Upload**.
-4. Upload `gemini-skill/SKILL.md` or a ZIP containing it at the ZIP root.
-5. Review the imported skill and choose **Create**.
+4. Upload the root `SKILL.md` file (or a ZIP with `SKILL.md` at its top level).
+5. Review the skill and click **Create**.
 
-Google currently documents that Skills are available in the Gemini web app and that uploaded skills can include a `SKILL.md` or a ZIP/folder containing one. Skills that require Internet access are not supported inside the Gemini Skills execution environment. Use Colab for rendering and dependency downloads. See [Google's instructions](https://support.google.com/gemini/answer/17094296).
+Google currently permits one skill per upload. Keep this as one master skill containing all styles. Official instructions: https://support.google.com/gemini/answer/17094296
 
-## Rendering
+## Included visual directions
 
-Rendering is not available merely by uploading a Skill. The companion Colab notebook and renderer are being added separately. Do not expect the Skill alone to produce an MP4.
+Roblox-inspired 3D, PS2-era game, Sims-inspired life sim, cinematic horizon film, Vox-style editorial collage, low-poly/PS1-N64, Minecraft-inspired voxel, polished 3D explainer, Kurzgesagt-style science vector, Dan Koe-style minimal line art, stick-figure explainer, map-route animation, exploded-view breakdown, animated graph, minimalistic graphics, and the Zach D Films naming variant.
 
-## Upstream
+There are 16 named styles and 15 distinct visual directions because the Zach D Films variant shares the polished 3D explainer direction.
+
+## Upstream attribution
 
 - Original project: https://github.com/artemnovitckii/claude-animation-skills
 - Original author: Artem Novitckii
-- Upstream license: MIT. See `LICENSE` when included in this repository.
-- This adaptation is independent and is not affiliated with Anthropic, Google, Roblox, Sony, EA, Mojang, or any other referenced brand.
+- Upstream license: MIT. Retain the upstream copyright and license notice when redistributing substantial portions of upstream code.
+- This project is an independent adaptation and is not affiliated with Google, Anthropic, Roblox, Sony, EA, Mojang, or the creators referenced by style names.
 
-## Roadmap
+## Status
 
-- [x] Confirm upstream structure and 16 skill names.
-- [x] Create Gemini master skill with routing across all styles.
-- [ ] Adapt and package the individual style instructions.
-- [ ] Bring over the required renderer and asset engines with attribution.
-- [ ] Build a restart-safe Colab notebook.
-- [ ] Test Roblox preview end-to-end before enabling the other styles.
+- [x] Gemini-native master skill with all 16 named styles.
+- [x] Honest capability boundaries: no false claim of executing original renderer scripts.
+- [ ] Validate import and skill invocation in Gemini Apps.
+- [ ] Test a short video using the native video-generation features available to the user's account.
